@@ -4,106 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Absensi Guru</title>
+<title>Layar Absensi Guru</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{--navy:#142B4A;--blue:#2563EB;--blue-d:#1D4ED8;--bg:#F4F7FB;--green:#16A34A;--red:#DC2626;--yellow:#F59E0B;--text:#1E293B;--muted:#64748B;--line:#E2E8F0;--soft:#EEF3FB}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .hidden{display:none!important}.muted{color:var(--muted)}
-.top{background:linear-gradient(160deg,var(--navy),#1E3F6F 60%,var(--blue));color:#fff;padding:18px 16px 70px;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
-.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
-.brand .ic{width:46px;height:46px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:20px}
-.brand b{display:block;font-size:16px;text-align:left}.brand small{color:#CBD5E1;display:block;text-align:left;font-size:12px}
-#jam{font-size:48px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1}
-#tgl{color:#CBD5E1;font-size:14px}
-.wrap{max-width:520px;margin:-54px auto 24px;padding:0 14px}
-.card{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(20,43,74,.12);padding:16px;margin-bottom:14px}
-.who{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.who b{display:block;font-size:17px;color:var(--navy)}.who small{color:var(--muted)}
-.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700}
-.b-green{background:#DCFCE7;color:#166534}.b-red{background:#FEE2E2;color:#991B1B}.b-yellow{background:#FEF3C7;color:#92400E}.b-blue{background:#DBEAFE;color:#1E40AF}.b-gray{background:#E2E8F0;color:#334155}
-.cam{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#0B1220}
+.top{background:linear-gradient(160deg,var(--navy),#1E3F6F 60%,var(--blue));color:#fff;padding:16px 16px 64px}
+.top-in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.brand .ic{width:48px;height:48px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:20px}
+.brand b{display:block;font-size:17px}.brand small{color:#CBD5E1;font-size:12px}
+.clock{text-align:right}#jam{font-size:44px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1}#tgl{color:#CBD5E1;font-size:14px}
+.wrap{max-width:1000px;margin:-48px auto 24px;padding:0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(20,43,74,.12);padding:16px;position:relative}
+.cam{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#0B1220}
 .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
 .frame{position:absolute;inset:12%;border:3px solid rgba(255,255,255,.8);border-radius:46%;pointer-events:none;transition:.15s}
 .frame.ok{border-color:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.35)}.frame.bad{border-color:#EF4444}
-.ovl{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(11,18,32,.85));color:#fff;font-weight:700;text-align:center;font-size:17px;min-height:64px;display:flex;align-items:flex-end;justify-content:center}
+.ovl{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(11,18,32,.88));color:#fff;font-weight:700;text-align:center;font-size:18px;min-height:64px;display:flex;align-items:flex-end;justify-content:center}
 .nocam{position:absolute;inset:0;display:grid;place-items:center;color:#94A3B8;text-align:center;padding:20px;font-size:14px}
-.chip{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-weight:600;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:#94A3B8}.dot.on{background:var(--green)}.dot.warn{background:var(--yellow)}.dot.off{background:var(--red)}
+.chip{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-weight:600;font-size:14px;text-align:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#94A3B8;flex-shrink:0}.dot.on{background:var(--green)}.dot.warn{background:var(--yellow)}.dot.off{background:var(--red)}
+.gps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;margin-top:6px;color:var(--muted);text-align:center}
 .alert{padding:10px 12px;border-radius:10px;font-size:14px;margin-top:12px}
-.a-err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.a-info{background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE}.a-warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}.a-ok{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:var(--blue)}
-.btn:hover:not(:disabled){background:var(--blue-d)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.a-err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}.a-info{background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE}.a-warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.b-green{background:#DCFCE7;color:#166534}.b-red{background:#FEE2E2;color:#991B1B}.b-yellow{background:#FEF3C7;color:#92400E}.b-blue{background:#DBEAFE;color:#1E40AF}.b-gray{background:#E2E8F0;color:#334155}
+.ident{margin-top:14px;border:2px solid var(--green);background:#F0FDF4;border-radius:14px;padding:14px}
+.ident .nm{font-size:20px;font-weight:700;color:var(--navy)}.ident small{color:var(--muted)}
+.ident .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:var(--blue)}
+.btn:hover:not(:disabled){background:var(--blue-d)}.btn:disabled{opacity:.4;cursor:not-allowed}
 .btn-navy{background:var(--navy)}.btn-light{background:#fff;color:var(--text);border:1px solid #CBD5E1}.btn-block{width:100%}
-.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;margin-top:12px;font-size:14px;width:100%;padding:8px}
+.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;font-size:13px;padding:6px}
 label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--navy)}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;background:#fff}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
-.gps{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px;color:var(--muted)}
-.hasil{text-align:center}.hasil .big{font-size:56px;margin:4px 0}.hasil h2{margin:4px 0;color:var(--navy)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:14px 0;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
-.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
-.foot{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 20px}
+input{width:100%;padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;background:#fff}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+h3{margin:0 0 6px;color:var(--navy);font-size:16px}
+.sum{display:flex;gap:10px;margin:8px 0 12px;flex-wrap:wrap}
+.sum div{flex:1;min-width:90px;background:var(--soft);border-radius:10px;padding:8px 10px;text-align:center}.sum b{display:block;font-size:22px;color:var(--navy)}.sum span{font-size:12px;color:var(--muted)}
+.rost{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}
+.it .n{flex:1;min-width:0}.it .n b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .n small{color:var(--muted)}
+.it .t{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tick{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#94A3B8;font-size:13px;flex-shrink:0}
+.tick.ok{background:#DCFCE7;color:var(--green)}.tick.tl{background:#FEF3C7;color:#B45309}
+.it.flash{animation:fl 2.5s ease}@keyframes fl{0%,60%{background:#DCFCE7}100%{background:transparent}}
+.sukses{position:absolute;inset:0;background:rgba(240,253,244,.97);border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;z-index:5}
+.sukses .big{font-size:84px;color:var(--green);line-height:1}.sukses h2{margin:8px 0 2px;color:var(--navy)}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 20px}
 </style>
 </head>
 <body>
-<div class="top">
+<div class="top"><div class="top-in">
   <div class="brand"><img id="logo" class="hidden" alt=""><div id="logo-fb" class="ic"><i class="fa-solid fa-user-check"></i></div>
-    <div><b id="sekolah">Absensi Guru</b><small>Smart Face Recognition Attendance</small></div></div>
-  <div id="jam">--:--:--</div><div id="tgl">&nbsp;</div>
-</div>
+    <div><b id="sekolah">Absensi Guru</b><small>Layar Absensi &middot; Pemindai Wajah</small></div></div>
+  <div class="clock"><div id="jam">--:--:--</div><div id="tgl">&nbsp;</div></div>
+</div></div>
 
 <div class="wrap">
   <div id="cfg" class="card hidden"><div class="alert a-err"><b>Konfigurasi belum lengkap.</b><br>Buka file halaman ini dan isi <code>API_URL</code> dengan URL Web App (berakhiran <code>/exec</code>) di bagian paling atas script.</div></div>
 
-  <section id="login" class="card hidden">
-    <h3 style="margin:0 0 4px;color:var(--navy)">Masuk</h3>
-    <p class="muted" style="margin:0 0 8px;font-size:13px">Disarankan membuka halaman ini dari menu <b>Absensi</b> di aplikasi agar tidak perlu login. Atau masuk langsung di sini.</p>
+  <section id="login" class="card hidden" style="max-width:440px;margin:0 auto">
+    <h3>Masuk sebagai Admin</h3>
+    <p class="muted" style="margin:0 0 8px;font-size:13px">Disarankan membuka halaman ini dari menu <b>Absensi Guru</b> di aplikasi (tombol Buka Layar Absensi) agar tidak perlu mengetik password di perangkat umum.</p>
     <div id="login-err" class="alert a-err hidden"></div>
-    <label for="lg-u">Username (NIP / NUPTK)</label><input id="lg-u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50">
+    <label for="lg-u">Username</label><input id="lg-u" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50">
     <label for="lg-p">Password</label><input id="lg-p" type="password" autocomplete="current-password" maxlength="128">
     <button class="btn btn-navy btn-block" id="lg-go" style="margin-top:14px">Masuk</button>
   </section>
 
-  <section id="main" class="hidden">
-    <div class="card who">
-      <div><b id="w-nama">-</b><small id="w-nip">-</small></div>
-      <div id="w-status" style="text-align:right"></div>
-    </div>
-
-    <div id="kamera-card" class="card">
+  <section id="main" class="grid hidden">
+    <div class="card" id="kiri">
       <div class="cam"><video id="video" autoplay playsinline muted></video><div class="frame" id="frame"></div>
         <div class="nocam" id="nocam">Kamera belum aktif</div><div class="ovl" id="ovl"></div></div>
       <div class="chip"><span class="dot" id="dot"></span><span id="chip">Menyiapkan...</span></div>
-      <div class="gps"><i class="fa-solid fa-location-dot"></i><span id="gps">Mencari lokasi...</span></div>
+      <div class="gps"><i class="fa-solid fa-location-dot"></i><span id="gps">Lokasi perangkat belum diperiksa</span></div>
       <div id="pesan" class="alert a-info hidden"></div>
-      <div class="btns">
-        <button class="btn" id="b-masuk" disabled><i class="fa-solid fa-right-to-bracket"></i> ABSENSI MASUK</button>
-        <button class="btn btn-navy" id="b-pulang" disabled><i class="fa-solid fa-right-from-bracket"></i> ABSENSI PULANG</button>
+
+      <div id="ident" class="ident hidden">
+        <div class="row"><div><div class="nm" id="i-nama">-</div><small id="i-nip">-</small></div><div id="i-status"></div></div>
+        <div class="btns">
+          <button class="btn" id="b-masuk" disabled><i class="fa-solid fa-right-to-bracket"></i> ABSENSI MASUK</button>
+          <button class="btn btn-navy" id="b-pulang" disabled><i class="fa-solid fa-right-from-bracket"></i> ABSENSI PULANG</button>
+        </div>
+        <div id="i-alasan" class="muted" style="font-size:13px;margin-top:8px;text-align:center"></div>
+        <div style="text-align:center"><button class="link" id="b-batal">Bukan saya / Batal</button></div>
       </div>
-      <div id="alasan" class="muted" style="font-size:12px;margin-top:8px;text-align:center"></div>
-      <button class="link hidden" id="b-manual-buka">Kamera bermasalah? Gunakan absen manual</button>
+      <div style="text-align:center;margin-top:6px"><button class="link" id="b-keluar">Keluar dari layar ini</button></div>
+
+      <div id="sukses" class="sukses hidden"></div>
     </div>
 
-    <div id="manual" class="card hidden">
-      <h3 style="margin:0 0 4px;color:var(--navy)"><i class="fa-solid fa-location-dot"></i> Absen Manual (cadangan)</h3>
-      <p class="muted" style="margin:0;font-size:13px">Hanya dari area sekolah. Absensi ini akan ditinjau admin.</p>
-      <div id="m-err" class="alert a-err hidden"></div>
-      <label for="m-jenis">Jenis absensi</label><select id="m-jenis"></select>
-      <label for="m-alasan">Alasan (mis. kamera tidak berfungsi)</label><input id="m-alasan" maxlength="120">
-      <label for="m-pass">Password Anda</label><input id="m-pass" type="password" autocomplete="current-password" maxlength="128">
-      <div class="gps"><i class="fa-solid fa-location-dot"></i><span id="m-gps">Mencari lokasi...</span></div>
-      <button class="btn btn-navy btn-block" id="m-kirim" style="margin-top:14px">Kirim Absensi Manual</button>
-      <button class="link" id="m-tutup">Kembali ke kamera</button>
+    <div class="card">
+      <h3><i class="fa-solid fa-clipboard-user"></i> Kehadiran Guru Hari Ini</h3>
+      <div class="sum"><div><b id="r-masuk">0</b><span>Sudah masuk</span></div><div><b id="r-pulang">0</b><span>Sudah pulang</span></div><div><b id="r-belum">0</b><span>Belum absen</span></div></div>
+      <input id="r-q" placeholder="Cari nama guru..." maxlength="60" style="margin-bottom:10px">
+      <div class="rost" id="rost"></div>
     </div>
   </section>
 
-  <section id="hasil" class="card hasil hidden"></section>
-  <div class="foot"><button class="link hidden" id="b-keluar" style="width:auto;margin:0 0 6px">Keluar</button><br>Waktu absensi dicatat dari server sekolah (WIB).</div>
+  <div class="foot">Waktu absensi dicatat dari server sekolah (WIB). Pastikan hanya satu orang di depan kamera.</div>
 </div>
 
 <script>
@@ -121,19 +128,20 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-  var S = { token: null, ctx: null, offset: 0, stream: null, running: false, dikenal: false, sibuk: false, gps: null, gpsAt: 0, gpsWatch: null, modeManual: false, gagalKenal: 0, hilangSejak: 0, loopId: 0 };
+  var S = { token: null, ctx: null, offset: 0, stream: null, running: false, ident: null, sibuk: false, gps: null, gpsAt: 0, gpsWatch: null,
+            loopId: 0, hilangSejak: 0, jeda: 0, rosterTimer: null, prev: {}, q: '' };
 
   // ---------- API ----------
   function api(aksi, data) {
     var body = JSON.stringify(Object.assign({ aksi: aksi }, data || {}));
-    return fetch(API_URL, { method: 'POST', redirect: 'follow', body: body }).then(function (r) { return r.json(); }, function () { throw new Error('Tidak dapat terhubung ke server. Periksa jaringan Anda.'); })
+    return fetch(API_URL, { method: 'POST', redirect: 'follow', body: body }).then(function (r) { return r.json(); }, function () { throw new Error('Tidak dapat terhubung ke server. Periksa jaringan.'); })
       .then(function (res) {
         if (res && res.ok) return res.data;
         var e = new Error((res && res.message) || 'Terjadi kesalahan.'); e.code = res && res.code; throw e;
       });
   }
   function apiAuth(aksi, data) {
-    return api(aksi, Object.assign({ token: S.token }, data || {})).catch(function (e) { if (e.code === 'SESI') { keLogin('Sesi berakhir. Silakan masuk kembali.'); } throw e; });
+    return api(aksi, Object.assign({ token: S.token }, data || {})).catch(function (e) { if (e.code === 'SESI' || e.code === 'AKSES') keLogin(e.code === 'SESI' ? 'Sesi berakhir. Silakan masuk kembali.' : 'Halaman ini khusus admin.'); throw e; });
   }
 
   // ---------- Tampilan umum ----------
@@ -150,9 +158,8 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
   function badge(s) { var m = { HADIR: 'green', TERLAMBAT: 'yellow', IZIN: 'blue', SAKIT: 'red', 'DINAS LUAR': 'blue', ALPA: 'red', 'BELUM ABSEN': 'gray', LIBUR: 'gray' }; return '<span class="badge b-' + (m[s] || 'gray') + '">' + esc(s) + '</span>'; }
 
   function keLogin(msg) {
-    stopKamera(); stopGps(); S.token = null; try { sessionStorage.removeItem('ea_tok'); } catch (e) {}
-    ['main', 'hasil'].forEach(function (i) { $(i).classList.add('hidden'); });
-    $('login').classList.remove('hidden'); $('b-keluar').classList.add('hidden');
+    stopKamera(); stopGps(); clearInterval(S.rosterTimer); S.token = null; S.ident = null; try { sessionStorage.removeItem('ea_tok'); } catch (e) {}
+    $('main').classList.add('hidden'); $('login').classList.remove('hidden');
     var er = $('login-err'); if (msg) { er.textContent = msg; er.classList.remove('hidden'); } else er.classList.add('hidden');
   }
 
@@ -164,15 +171,11 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
       $('sekolah').textContent = p.nama || 'Absensi Guru'; document.title = 'Absensi - ' + (p.nama || 'Guru');
       if (p.logo) { var im = $('logo'); im.onload = function () { im.classList.remove('hidden'); $('logo-fb').classList.add('hidden'); }; im.src = p.logo; }
     }).catch(function () {});
-
     var P = {};
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) P[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    S.modeManual = P.m === 'manual';
-
     if (P.t) {
-      api('tukarTiket', { kode: P.t }).then(function (d) { simpanToken(d.token); mulai(); })
-        .catch(function (e) { keLogin(e.message); });
+      api('tukarTiket', { kode: P.t }).then(function (d) { simpanToken(d.token); mulai(); }).catch(function (e) { keLogin(e.message); });
     } else {
       try { S.token = sessionStorage.getItem('ea_tok'); } catch (e) {}
       if (S.token) mulai(); else keLogin();
@@ -185,70 +188,76 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     if (!u || !p) { $('login-err').textContent = 'Username dan password wajib diisi.'; $('login-err').classList.remove('hidden'); return; }
     b.disabled = true;
     api('login', { username: u, password: p }).then(function (d) {
-      if (d.user.role !== 'GURU') throw new Error('Halaman ini khusus akun guru.');
+      if (d.user.role !== 'ADMIN') { api('logout', { token: d.token }).catch(function () {}); throw new Error('Layar ini khusus akun admin.'); }
       $('lg-p').value = ''; simpanToken(d.token); mulai();
     }).catch(function (e) { $('login-err').textContent = e.message; $('login-err').classList.remove('hidden'); }).then(function () { b.disabled = false; });
   });
   $('b-keluar').addEventListener('click', function () { var t = S.token; if (t) api('logout', { token: t }).catch(function () {}); keLogin(); });
 
-  // ---------- Mulai setelah login ----------
+  // ---------- Mulai ----------
   function mulai() {
-    apiAuth('absenKonteks').then(function (c) {
+    apiAuth('kioskKonteks').then(function (c) {
       S.ctx = c; S.offset = c.serverMs - Date.now(); tickJam();
-      $('login').classList.add('hidden'); $('main').classList.remove('hidden'); $('hasil').classList.add('hidden'); $('b-keluar').classList.remove('hidden');
-      $('w-nama').textContent = c.nama; $('w-nip').textContent = [c.nip || c.nuptk, c.jabatan].filter(Boolean).join(' \u00b7 ');
-      var st = c.hariIni ? c.hariIni.status : (c.hariKerja ? 'BELUM ABSEN' : 'LIBUR');
-      $('w-status').innerHTML = badge(st) + (c.hariIni && c.hariIni.jamMasuk ? '<div class="muted" style="font-size:12px;margin-top:4px">Masuk ' + esc(c.hariIni.jamMasuk) + (c.hariIni.jamPulang ? ' \u00b7 Pulang ' + esc(c.hariIni.jamPulang) : '') + '</div>' : '');
+      $('login').classList.add('hidden'); $('main').classList.remove('hidden');
+      if (c.namaSekolah) $('sekolah').textContent = c.namaSekolah;
+      gambarRoster(c, false);
+      clearInterval(S.rosterTimer); S.rosterTimer = setInterval(muatRoster, 20000);
       mulaiGps();
-      perbaruiTombol();
-      var butuhWajah = c.metode !== 'MANUAL_GPS';
-      $('b-manual-buka').classList.toggle('hidden', !c.manualCadangan || !butuhWajah);
-      if (S.modeManual || !butuhWajah) { bukaManual(); if (!butuhWajah) { $('kamera-card').classList.add('hidden'); $('m-tutup').classList.add('hidden'); } }
-      if (butuhWajah) {
-        if (c.wajah !== 'TERDAFTAR') { pesan(c.wajah === 'MENUNGGU' ? 'Registrasi wajah Anda menunggu persetujuan admin.' : 'Wajah Anda belum terdaftar. Daftarkan dulu di aplikasi (menu Registrasi Wajah).', 'warn'); chip('Wajah belum terdaftar', 'warn'); }
-        else if (!c.boleh.MASUK && !c.boleh.PULANG) { chip('Tidak ada absensi yang tersedia', 'warn'); }
-        else if (!S.modeManual) nyalakanKamera();
-      }
-    }).catch(function (e) { if (e.code !== 'SESI') keLogin(e.message); });
+      apiAuth('kioskPanaskan').catch(function () {});
+      if (c.metode === 'MANUAL_GPS') { chip('Pemindaian wajah dinonaktifkan oleh pengaturan sekolah', 'warn'); pesan('Metode absensi saat ini manual. Catat absensi dari menu Absensi Guru di aplikasi.', 'warn'); $('nocam').textContent = 'Pemindaian wajah nonaktif'; return; }
+      if (!c.hariKerja) pesan('Hari ini bukan hari kerja' + (c.ketLibur ? ' (' + c.ketLibur + ')' : '') + '. Absensi tidak tersedia.', 'info');
+      nyalakanKamera();
+    }).catch(function (e) { if (e.code !== 'SESI' && e.code !== 'AKSES') keLogin(e.message); });
+  }
+  function muatRoster() {
+    if (document.hidden || !S.token) return;
+    apiAuth('kioskKonteks').then(function (c) { S.ctx = c; S.offset = c.serverMs - Date.now(); gambarRoster(c, true); }).catch(function () {});
   }
 
-  function perbaruiTombol() {
-    var c = S.ctx; if (!c) return;
-    var ok = S.dikenal && !S.sibuk && c.wajah === 'TERDAFTAR';
-    $('b-masuk').disabled = !(ok && c.boleh.MASUK); $('b-pulang').disabled = !(ok && c.boleh.PULANG);
-    var a = [];
-    if (!c.boleh.MASUK && c.alasan.MASUK) a.push(c.alasan.MASUK);
-    if (!c.boleh.PULANG && c.alasan.PULANG && c.alasan.PULANG !== c.alasan.MASUK) a.push(c.alasan.PULANG);
-    $('alasan').textContent = a.join(' ');
+  // ---------- Daftar kehadiran dengan tanda ----------
+  function gambarRoster(c, tandaiBaru) {
+    $('r-masuk').textContent = c.ringkas.masuk; $('r-pulang').textContent = c.ringkas.pulang; $('r-belum').textContent = Math.max(0, c.ringkas.total - c.ringkas.masuk);
+    var q = S.q.toLowerCase(), html = '';
+    c.daftar.forEach(function (g) {
+      if (q && (g.nama + ' ' + g.nip).toLowerCase().indexOf(q) < 0) return;
+      var key = g.idGuru, pv = S.prev[key], baru = tandaiBaru && pv && ((!pv.m && g.jamMasuk) || (!pv.p && g.jamPulang));
+      var cls = g.jamMasuk ? (g.status === 'TERLAMBAT' ? 'tl' : 'ok') : '';
+      html += '<div class="it' + (baru ? ' flash' : '') + '"><span class="tick ' + cls + '"><i class="fa-solid ' + (g.jamMasuk ? 'fa-check' : 'fa-minus') + '"></i></span>' +
+        '<div class="n"><b>' + esc(g.nama) + '</b><small>' + esc(g.jabatan || g.nip || '') + '</small></div>' +
+        '<div class="t">' + (g.jamMasuk ? '<div>Masuk ' + esc(g.jamMasuk) + '</div>' : '<div class="muted">' + esc(g.status === 'LIBUR' ? 'Libur' : g.status) + '</div>') +
+        (g.jamPulang ? '<div>Pulang ' + esc(g.jamPulang) + '</div>' : '') + '</div></div>';
+    });
+    $('rost').innerHTML = html || '<div class="it"><span class="muted">Tidak ada data.</span></div>';
+    c.daftar.forEach(function (g) { S.prev[g.idGuru] = { m: !!g.jamMasuk, p: !!g.jamPulang }; });
   }
+  $('r-q').addEventListener('input', function () { S.q = this.value.trim(); if (S.ctx) gambarRoster(S.ctx, false); });
 
-  // ---------- GPS ----------
+  // ---------- GPS perangkat kiosk ----------
   function jarakM(a, b, c, d) { var R = 6371000, r = Math.PI / 180, dl = (c - a) * r, dg = (d - b) * r, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
   function tampilGps() {
     var g = S.gps, c = S.ctx, t;
-    if (!g) t = 'Lokasi belum tersedia. Izinkan akses lokasi pada browser.';
-    else {
-      var j = Math.round(jarakM(g.lat, g.lng, c.lokasi.lat, c.lokasi.lng)), dalam = j <= c.lokasi.radius;
-      t = 'Jarak dari sekolah: ' + j + ' m (' + (dalam ? 'dalam' : 'di luar') + ' radius ' + c.lokasi.radius + ' m)' + (g.akurasi > 100 ? ' \u00b7 akurasi rendah' : '');
-    }
-    $('gps').textContent = t; $('m-gps').textContent = t;
+    if (c.metode === 'FACE_SAJA') t = 'Pemeriksaan lokasi tidak diwajibkan';
+    else if (!g) t = 'Lokasi perangkat belum tersedia. Izinkan akses lokasi pada browser.';
+    else { var j = Math.round(jarakM(g.lat, g.lng, c.lokasi.lat, c.lokasi.lng)); t = 'Jarak perangkat dari sekolah: ' + j + ' m (' + (j <= c.lokasi.radius ? 'dalam' : 'di luar') + ' radius ' + c.lokasi.radius + ' m)'; }
+    $('gps').textContent = t;
   }
   function mulaiGps() {
+    if (S.ctx.metode === 'FACE_SAJA') return tampilGps();
     if (!navigator.geolocation) { $('gps').textContent = 'Perangkat tidak mendukung GPS.'; return; }
     stopGps();
-    S.gpsWatch = navigator.geolocation.watchPosition(function (p) {
-      S.gps = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: p.coords.accuracy }; S.gpsAt = Date.now(); tampilGps();
-    }, function (e) { S.gps = null; $('gps').textContent = $('m-gps').textContent = e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi pada browser lalu muat ulang halaman.' : 'Lokasi tidak dapat diambil.'; },
-    { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    S.gpsWatch = navigator.geolocation.watchPosition(function (p) { S.gps = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: p.coords.accuracy }; S.gpsAt = Date.now(); tampilGps(); },
+      function (e) { S.gps = null; $('gps').textContent = e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi pada browser lalu muat ulang.' : 'Lokasi tidak dapat diambil.'; },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   }
   function stopGps() { if (S.gpsWatch !== null && navigator.geolocation) navigator.geolocation.clearWatch(S.gpsWatch); S.gpsWatch = null; }
   function ambilGps() {
     return new Promise(function (resolve, reject) {
-      var wajib = S.ctx.metode !== 'FACE_SAJA' || S.modeManual;
-      if (S.gps && Date.now() - S.gpsAt < 20000) return resolve(S.gps);
-      if (!navigator.geolocation) return wajib ? reject(new Error('Perangkat tidak mendukung GPS.')) : resolve(null);
+      var wajib = S.ctx.metode !== 'FACE_SAJA';
+      if (!wajib) return resolve(null);
+      if (S.gps && Date.now() - S.gpsAt < 30000) return resolve(S.gps);
+      if (!navigator.geolocation) return reject(new Error('Perangkat tidak mendukung GPS.'));
       navigator.geolocation.getCurrentPosition(function (p) { resolve({ lat: p.coords.latitude, lng: p.coords.longitude, akurasi: p.coords.accuracy }); },
-        function (e) { if (!wajib) return resolve(null); reject(new Error(e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi pada browser lalu coba lagi.' : 'Lokasi tidak dapat diambil. Pastikan GPS aktif.')); },
+        function (e) { reject(new Error(e.code === 1 ? 'Izin lokasi ditolak. Izinkan lokasi pada browser lalu coba lagi.' : 'Lokasi tidak dapat diambil. Pastikan GPS aktif.')); },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
     });
   }
@@ -275,7 +284,7 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     avg: function (p, a, b) { var x = 0, y = 0, n = b - a + 1; for (var i = a; i <= b; i++) { x += p[i].x; y += p[i].y; } return { x: x / n, y: y / n }; },
     yaw: function (lm) { var p = lm.positions, l = FE.avg(p, 36, 41), r = FE.avg(p, 42, 47), e = Math.hypot(l.x - r.x, l.y - r.y) || 1; return (p[30].x - (l.x + r.x) / 2) / e; },
     ear: function (lm) { var p = lm.positions; function d(a, b) { return Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y); } function e(i) { return (d(i + 1, i + 5) + d(i + 2, i + 4)) / (2 * d(i, i + 3) || 1); } return (e(36) + e(42)) / 2; },
-    bagus: function (r, v) { var b = r.detection.box, w = v.videoWidth, h = v.videoHeight; return r.detection.score >= 0.6 && b.width / w >= 0.22 && b.width / w <= 0.8 && Math.abs((b.x + b.width / 2) / w - 0.5) <= 0.22 && Math.abs((b.y + b.height / 2) / h - 0.5) <= 0.25; }
+    bagus: function (r, v) { var b = r.detection.box, w = v.videoWidth, h = v.videoHeight; return r.detection.score >= 0.6 && b.width / w >= 0.2 && b.width / w <= 0.8 && Math.abs((b.x + b.width / 2) / w - 0.5) <= 0.25 && Math.abs((b.y + b.height / 2) / h - 0.5) <= 0.28; }
   };
   function desc(r) { return Array.prototype.slice.call(r.descriptor).map(function (x) { return Math.round(x * 100000) / 100000; }); }
 
@@ -286,7 +295,7 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     if (n === 'NotReadableError') return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi tersebut lalu muat ulang.';
     return 'Kamera tidak dapat dibuka' + (e && e.message ? ' (' + e.message + ')' : '') + '.';
   }
-  function stopKamera() { S.running = false; if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; } }
+  function stopKamera() { S.running = false; S.loopId++; if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; } }
 
   function nyalakanKamera() {
     chip('Memuat model pengenalan wajah (pertama kali 10-30 detik)...', 'warn'); $('nocam').textContent = 'Memuat model...';
@@ -297,13 +306,27 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     }).then(function (stream) {
       S.stream = stream; var v = $('video'); v.srcObject = stream; return v.play();
     }).then(function () {
-      $('nocam').classList.add('hidden'); S.running = true; S.dikenal = false; S.gagalKenal = 0; chip('Kamera aktif. Arahkan wajah ke kamera.', 'on'); kenali();
-    }).catch(function (e) { chip('Kamera tidak tersedia', 'off'); $('nocam').textContent = 'Kamera tidak tersedia'; pesan(e.message, 'err'); if (S.ctx && S.ctx.manualCadangan) $('b-manual-buka').classList.remove('hidden'); });
+      $('nocam').classList.add('hidden'); S.running = true; chip('Siap. Silakan guru menghadap kamera.', 'on'); kenali();
+    }).catch(function (e) { chip('Kamera tidak tersedia', 'off'); $('nocam').textContent = 'Kamera tidak tersedia'; pesan(e.message + ' Gunakan pencatatan manual dari menu Absensi Guru di aplikasi.', 'err'); });
   }
 
-  // Identifikasi: server mencocokkan wajah; browser tidak pernah menerima template wajah
+  // ---------- Identifikasi 1:N (dicocokkan di server) ----------
+  function tampilIdent() {
+    var id = S.ident, box = $('ident');
+    if (!id) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    $('i-nama').textContent = id.nama; $('i-nip').textContent = [id.nip, id.jabatan].filter(Boolean).join(' \u00b7 ');
+    $('i-status').innerHTML = badge(id.hariIni ? id.hariIni.status : (S.ctx.hariKerja ? 'BELUM ABSEN' : 'LIBUR')) + (id.hariIni && id.hariIni.jamMasuk ? '<div class="muted" style="font-size:12px;margin-top:4px;text-align:right">Masuk ' + esc(id.hariIni.jamMasuk) + (id.hariIni.jamPulang ? ' \u00b7 Pulang ' + esc(id.hariIni.jamPulang) : '') + '</div>' : '');
+    var sib = S.sibuk;
+    $('b-masuk').disabled = sib || !id.boleh.MASUK; $('b-pulang').disabled = sib || !id.boleh.PULANG;
+    var a = []; if (!id.boleh.MASUK && id.alasan.MASUK) a.push(id.alasan.MASUK); if (!id.boleh.PULANG && id.alasan.PULANG && id.alasan.PULANG !== id.alasan.MASUK) a.push(id.alasan.PULANG);
+    $('i-alasan').textContent = a.join(' ');
+  }
+  function resetIdent() { S.ident = null; S.jeda = Date.now() + 2500; tampilIdent(); frame(''); chip('Siap. Silakan guru menghadap kamera.', 'on'); }
+  $('b-batal').addEventListener('click', function () { if (!S.sibuk) resetIdent(); });
+
   async function kenali() {
-    var v = $('video'), sampel = [], stabil = 0, lastTry = 0, myId = ++S.loopId;
+    var v = $('video'), sampel = [], stabil = 0, lastTry = 0, gagal = 0, myId = ++S.loopId;
     while (S.running && myId === S.loopId) {
       if (S.sibuk) { await sleep(300); continue; }
       var res;
@@ -311,30 +334,31 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
       if (res.length !== 1) {
         frame(res.length > 1 ? 'bad' : ''); sampel = []; stabil = 0;
         if (!S.hilangSejak) S.hilangSejak = Date.now();
-        if (S.dikenal && Date.now() - S.hilangSejak > 4000) { S.dikenal = false; perbaruiTombol(); }
-        if (!S.dikenal) chip(res.length > 1 ? 'Lebih dari satu wajah terdeteksi' : 'Arahkan wajah ke kamera', res.length > 1 ? 'off' : 'on');
+        if (S.ident && Date.now() - S.hilangSejak > 6000) resetIdent();
+        if (!S.ident) chip(res.length > 1 ? 'Lebih dari satu wajah terdeteksi. Satu per satu, silakan.' : 'Siap. Silakan guru menghadap kamera.', res.length > 1 ? 'off' : 'on');
         await sleep(250); continue;
       }
       S.hilangSejak = 0;
       var r = res[0];
-      if (!FE.bagus(r, v)) { frame(''); sampel = []; stabil = 0; if (!S.dikenal) chip('Posisikan wajah di tengah bingkai, dekatkan sedikit', 'warn'); await sleep(200); continue; }
-      if (S.dikenal) { frame('ok'); chip('Wajah dikenali: ' + S.ctx.nama, 'on'); await sleep(400); continue; }
-      stabil++; chip('Wajah terdeteksi, mengenali...', 'warn'); frame('ok');
-      if (stabil >= 2) { sampel.push(desc(r)); }
-      if (sampel.length >= 3 && Date.now() - lastTry > 3500) {
+      if (S.ident) { frame('ok'); await sleep(400); continue; }
+      if (Date.now() < S.jeda) { await sleep(300); continue; }
+      if (!FE.bagus(r, v)) { frame(''); sampel = []; stabil = 0; chip('Dekatkan wajah dan posisikan di tengah bingkai', 'warn'); await sleep(200); continue; }
+      stabil++; frame('ok'); chip('Wajah terdeteksi, mengenali...', 'warn');
+      if (stabil >= 2) sampel.push(desc(r));
+      if (sampel.length >= 3 && Date.now() - lastTry > 3000) {
         lastTry = Date.now(); S.sibuk = true;
         try {
-          var h = await apiAuth('faceCocokkan', { descriptors: sampel });
-          if (h.cocok) { S.dikenal = true; S.gagalKenal = 0; chip('Wajah dikenali: ' + S.ctx.nama, 'on'); pesan(''); }
-          else { S.gagalKenal++; frame('bad'); chip('Wajah tidak dikenali', 'off'); if (S.gagalKenal >= 4) { pesan('Wajah berulang kali tidak dikenali. Pastikan pencahayaan cukup dan hanya Anda yang terlihat. Jika terus gagal, gunakan absen manual atau hubungi admin.', 'warn'); S.gagalKenal = 0; await sleep(4000); } }
+          var h = await apiAuth('kioskIdentifikasi', { descriptors: sampel });
+          if (h.dikenal) { S.ident = h; gagal = 0; chip('Wajah dikenali: ' + h.nama, 'on'); pesan(''); }
+          else { gagal++; frame('bad'); chip(h.alasan || 'Wajah tidak dikenali', 'off'); if (gagal >= 4) { pesan('Wajah berulang kali tidak dikenali. Pastikan pencahayaan cukup. Jika wajah belum terdaftar atau terus gagal, catat manual dari menu Absensi Guru di aplikasi.', 'warn'); gagal = 0; await sleep(3000); } }
         } catch (e) { chip(e.message, 'off'); await sleep(3000); }
-        sampel = []; stabil = 0; S.sibuk = false; perbaruiTombol();
+        sampel = []; stabil = 0; S.sibuk = false; tampilIdent();
       }
       await sleep(150);
     }
   }
 
-  // Tantangan liveness: urutan acak dari server (menoleh + kedip), tidak bisa diprediksi
+  // ---------- Tantangan liveness (urutan acak dari server) ----------
   var LABEL = { KEDIP: 'Kedipkan mata Anda', TOLEH_KANAN: 'Putar kepala perlahan ke KANAN \u2192', TOLEH_KIRI: '\u2190 Putar kepala perlahan ke KIRI' };
   async function liveness(ch) {
     var v = $('video'), t0 = Date.now(), langkah = [], lurus = [], selesai = [], yawMin = 0, yawMaks = 0, kedip = 0, idx = 0, fase = 'langkah';
@@ -343,7 +367,7 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
       if (!S.running) throw new Error('Dibatalkan.');
       if (Date.now() - t0 > 35000) throw new Error('Waktu habis. Ulangi absensi dan ikuti instruksi di layar.');
       var res = await FE.fast(v);
-      if (res.length !== 1) { ovl('Pastikan hanya wajah Anda yang terlihat'); frame('bad'); await sleep(30); continue; }
+      if (res.length !== 1) { ovl('Pastikan hanya satu wajah yang terlihat'); frame('bad'); await sleep(30); continue; }
       var r = res[0], y = FE.yaw(r.landmarks), e = FE.ear(r.landmarks);
       yawMin = Math.min(yawMin, y); yawMaks = Math.max(yawMaks, y);
       if (!base) base = e; if (!tutup) base = base * 0.9 + e * 0.1;
@@ -373,58 +397,40 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
   }
 
   async function absen(jenis) {
-    if (S.sibuk) return;
-    S.sibuk = true; perbaruiTombol(); pesan('');
+    if (S.sibuk || !S.ident) return;
+    var id = S.ident; S.sibuk = true; tampilIdent(); pesan('');
     try {
-      var ch = await apiAuth('absenTantangan', { jenis: jenis });
+      var ch = await apiAuth('kioskTantangan', { idGuru: id.idGuru, jenis: jenis });
       var h = await liveness(ch);
       ovl('Memeriksa lokasi...'); var gps = await ambilGps();
       ovl('Mengirim absensi...');
-      var res = await apiAuth('absenKirim', { payload: { jenis: jenis, challengeId: ch.id, deskLurus: h.lurus, deskLangkah: h.langkah, bukti: h.bukti, gps: gps, klienMs: Date.now() } });
-      stopKamera(); tampilHasil(res);
+      var res = await apiAuth('kioskKirim', { payload: { idGuru: id.idGuru, jenis: jenis, challengeId: ch.id, deskLurus: h.lurus, deskLangkah: h.langkah, bukti: h.bukti, gps: gps, klienMs: Date.now() } });
+      ovl(''); sukses(res);
+      S.ident = null; S.jeda = Date.now() + 4500; S.sibuk = false; tampilIdent();
+      muatRoster();
+      return;
     } catch (e) {
-      pesan(e.message, 'err'); ovl(''); frame('bad'); S.dikenal = false; chip('Silakan coba lagi', 'warn');
-      try { S.ctx = await apiAuth('absenKonteks'); } catch (x) {}
+      pesan(e.message, 'err'); ovl(''); frame('bad'); chip('Silakan coba lagi', 'warn');
+      if (/dikunci sementara|Terlalu banyak/.test(e.message)) S.ident = null;
     }
-    S.sibuk = false; ovl(''); perbaruiTombol();
+    S.sibuk = false; ovl(''); tampilIdent();
   }
   $('b-masuk').addEventListener('click', function () { absen('MASUK'); });
   $('b-pulang').addEventListener('click', function () { absen('PULANG'); });
 
-  // ---------- Absen manual ----------
-  function bukaManual() {
-    var c = S.ctx, sel = $('m-jenis'); sel.innerHTML = '';
-    ['MASUK', 'PULANG'].forEach(function (j) { if (c.boleh[j]) { var o = document.createElement('option'); o.value = j; o.textContent = 'Absensi ' + j.toLowerCase(); sel.appendChild(o); } });
-    $('manual').classList.remove('hidden');
-    if (!sel.options.length) { var er = $('m-err'); er.textContent = c.alasan.MASUK || c.alasan.PULANG || 'Tidak ada absensi yang tersedia saat ini.'; er.classList.remove('hidden'); $('m-kirim').disabled = true; }
-    else { $('m-err').classList.add('hidden'); $('m-kirim').disabled = false; }
-  }
-  $('b-manual-buka').addEventListener('click', function () { S.modeManual = false; bukaManual(); $('manual').scrollIntoView({ behavior: 'smooth' }); });
-  $('m-tutup').addEventListener('click', function () { $('manual').classList.add('hidden'); });
-  $('m-kirim').addEventListener('click', async function () {
-    var b = this, er = $('m-err'); er.classList.add('hidden'); b.disabled = true;
-    try {
-      var gps = await ambilGps();
-      var res = await apiAuth('absenManual', { payload: { jenis: $('m-jenis').value, password: $('m-pass').value, alasan: $('m-alasan').value, gps: gps, klienMs: Date.now() } });
-      $('m-pass').value = ''; stopKamera(); tampilHasil(res);
-    } catch (e) { er.textContent = e.message; er.classList.remove('hidden'); }
-    b.disabled = false;
-  });
-
-  // ---------- Hasil ----------
-  function tampilHasil(r) {
-    stopGps(); ['main'].forEach(function (i) { $(i).classList.add('hidden'); });
-    var h = $('hasil'); h.classList.remove('hidden');
-    var ok = r.status !== 'ALPA';
-    h.innerHTML = '<div class="big" style="color:' + (r.status === 'TERLAMBAT' ? 'var(--yellow)' : 'var(--green)') + '"><i class="fa-solid fa-circle-check"></i></div>' +
-      '<h2>Absensi ' + esc(r.jenis.toLowerCase()) + ' berhasil</h2><div>' + badge(r.status) + '</div>' +
-      '<dl class="kv"><dt>Nama</dt><dd>' + esc(r.nama) + '</dd><dt>NIP / NUPTK</dt><dd>' + esc(r.nip || '-') + '</dd><dt>Tanggal</dt><dd>' + esc(r.tanggal) + '</dd><dt>Waktu</dt><dd>' + esc(r.jam) + ' WIB</dd>' +
-      (r.jarak !== null && r.jarak !== undefined ? '<dt>Jarak dari sekolah</dt><dd>' + esc(r.jarak) + ' m</dd>' : '') +
-      (r.durasi ? '<dt>Durasi kerja</dt><dd>' + Math.floor(r.durasi / 60) + ' jam ' + (r.durasi % 60) + ' menit</dd>' : '') +
-      (r.keterangan ? '<dt>Keterangan</dt><dd>' + esc(r.keterangan) + '</dd>' : '') + '</dl>' +
-      (r.perluTinjau ? '<div class="alert a-warn">Absensi ini ditandai untuk ditinjau admin.</div>' : '<div class="alert a-ok">Absensi tercatat. Terima kasih.</div>') +
-      '<button class="btn btn-navy btn-block" id="h-ok" style="margin-top:14px">Selesai</button>';
-    $('h-ok').addEventListener('click', function () { h.classList.add('hidden'); mulai(); });
+  // ---------- Tanda berhasil ----------
+  function sukses(r) {
+    var b = $('sukses'); b.classList.remove('hidden');
+    var warna = r.status === 'TERLAMBAT' ? 'var(--yellow)' : 'var(--green)';
+    b.innerHTML = '<div><div class="big" style="color:' + warna + '"><i class="fa-solid fa-circle-check"></i></div>' +
+      '<h2>Absensi ' + esc(r.jenis.toLowerCase()) + ' berhasil</h2><div style="font-size:22px;font-weight:700;color:var(--navy)">' + esc(r.nama) + '</div>' +
+      '<div class="muted">' + esc(r.nip || '') + '</div><div style="margin:10px 0">' + badge(r.status) + '</div>' +
+      '<div style="font-size:30px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums">' + esc(r.jam) + ' WIB</div>' +
+      (r.keterangan ? '<div class="muted" style="margin-top:6px;font-size:13px">' + esc(r.keterangan) + '</div>' : '') +
+      (r.durasi ? '<div class="muted" style="margin-top:6px">Durasi kerja ' + Math.floor(r.durasi / 60) + ' jam ' + (r.durasi % 60) + ' menit</div>' : '') +
+      (r.perluTinjau ? '<div class="alert a-warn" style="margin-top:12px">Ditandai untuk ditinjau admin.</div>' : '') + '</div>';
+    chip('Absensi berhasil: ' + r.nama, 'on');
+    setTimeout(function () { b.classList.add('hidden'); chip('Siap. Silakan guru berikutnya.', 'on'); frame(''); }, 4500);
   }
 
   window.addEventListener('pagehide', function () { stopKamera(); stopGps(); });

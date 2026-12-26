@@ -38,7 +38,6 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;back
 .ident{margin-top:14px;border:2px solid var(--green);background:#F0FDF4;border-radius:14px;padding:14px}
 .ident .nm{font-size:20px;font-weight:700;color:var(--navy)}.ident small{color:var(--muted)}
 .ident .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:var(--blue)}
 .btn:hover:not(:disabled){background:var(--blue-d)}.btn:disabled{opacity:.4;cursor:not-allowed}
 .btn-navy{background:var(--navy)}.btn-light{background:#fff;color:var(--text);border:1px solid #CBD5E1}.btn-block{width:100%}
@@ -90,12 +89,7 @@ h3{margin:0 0 6px;color:var(--navy);font-size:16px}
 
       <div id="ident" class="ident hidden">
         <div class="row"><div><div class="nm" id="i-nama">-</div><small id="i-nip">-</small></div><div id="i-status"></div></div>
-        <div class="btns">
-          <button class="btn" id="b-masuk" disabled><i class="fa-solid fa-right-to-bracket"></i> ABSENSI MASUK</button>
-          <button class="btn btn-navy" id="b-pulang" disabled><i class="fa-solid fa-right-from-bracket"></i> ABSENSI PULANG</button>
-        </div>
         <div id="i-alasan" class="muted" style="font-size:13px;margin-top:8px;text-align:center"></div>
-        <div style="text-align:center"><button class="link" id="b-batal">Bukan saya / Batal</button></div>
       </div>
       <div style="text-align:center;margin-top:6px"><button class="link" id="b-keluar">Keluar dari layar ini</button></div>
 
@@ -104,7 +98,7 @@ h3{margin:0 0 6px;color:var(--navy);font-size:16px}
 
     <div class="card">
       <h3><i class="fa-solid fa-clipboard-user"></i> Kehadiran Guru Hari Ini</h3>
-      <div class="sum"><div><b id="r-masuk">0</b><span>Sudah masuk</span></div><div><b id="r-pulang">0</b><span>Sudah pulang</span></div><div><b id="r-belum">0</b><span>Belum absen</span></div></div>
+      <div class="sum"><div><b id="r-masuk">0</b><span>Sudah masuk</span></div><div><b id="r-belum">0</b><span>Belum absen</span></div></div>
       <input id="r-q" placeholder="Cari nama guru..." maxlength="60" style="margin-bottom:10px">
       <div class="rost" id="rost"></div>
     </div>
@@ -118,7 +112,7 @@ h3{margin:0 0 6px;color:var(--navy);font-size:16px}
    KONFIGURASI: isi satu kali sebelum di-hosting
    Salin URL Web App Apps Script (Deploy > Manage deployments), berakhiran /exec
    ============================================================ */
-var API_URL = 'https://script.google.com/macros/s/AKfycby_wVlxBLZtvLHBJa7kCSi3LDjaUBNg2YBYmCJqDYOQ5zCOVWXLBnBrUcjhuIWfFzLj/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbzfUQC_avtaVjv-8FpqMk3lK_IknhiGXTN2TvXTz_Hq8dbTU7DtO2Kz9HYnrG9l29UZ/exec';
 var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
 
 (function () {
@@ -128,7 +122,7 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-  var S = { token: null, ctx: null, offset: 0, stream: null, running: false, ident: null, sibuk: false, gps: null, gpsAt: 0, gpsWatch: null,
+  var S = { token: null, ctx: null, offset: 0, stream: null, running: false, sibuk: false, tahan: null, identTimer: null, gps: null, gpsAt: 0, gpsWatch: null,
             loopId: 0, hilangSejak: 0, jeda: 0, rosterTimer: null, prev: {}, q: '' };
 
   // ---------- API ----------
@@ -158,7 +152,7 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
   function badge(s) { var m = { HADIR: 'green', TERLAMBAT: 'yellow', IZIN: 'blue', SAKIT: 'red', 'DINAS LUAR': 'blue', ALPA: 'red', 'BELUM ABSEN': 'gray', LIBUR: 'gray' }; return '<span class="badge b-' + (m[s] || 'gray') + '">' + esc(s) + '</span>'; }
 
   function keLogin(msg) {
-    stopKamera(); stopGps(); clearInterval(S.rosterTimer); S.token = null; S.ident = null; try { sessionStorage.removeItem('ea_tok'); } catch (e) {}
+    stopKamera(); stopGps(); clearInterval(S.rosterTimer); S.token = null; S.tahan = null; tutupIdent(); try { sessionStorage.removeItem('ea_tok'); } catch (e) {}
     $('main').classList.add('hidden'); $('login').classList.remove('hidden');
     var er = $('login-err'); if (msg) { er.textContent = msg; er.classList.remove('hidden'); } else er.classList.add('hidden');
   }
@@ -216,19 +210,19 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
 
   // ---------- Daftar kehadiran dengan tanda ----------
   function gambarRoster(c, tandaiBaru) {
-    $('r-masuk').textContent = c.ringkas.masuk; $('r-pulang').textContent = c.ringkas.pulang; $('r-belum').textContent = Math.max(0, c.ringkas.total - c.ringkas.masuk);
+    $('r-masuk').textContent = c.ringkas.masuk; $('r-belum').textContent = Math.max(0, c.ringkas.total - c.ringkas.masuk);
     var q = S.q.toLowerCase(), html = '';
     c.daftar.forEach(function (g) {
       if (q && (g.nama + ' ' + g.nip).toLowerCase().indexOf(q) < 0) return;
-      var key = g.idGuru, pv = S.prev[key], baru = tandaiBaru && pv && ((!pv.m && g.jamMasuk) || (!pv.p && g.jamPulang));
+      var key = g.idGuru, pv = S.prev[key], baru = tandaiBaru && pv && !pv.m && g.jamMasuk;
       var cls = g.jamMasuk ? (g.status === 'TERLAMBAT' ? 'tl' : 'ok') : '';
       html += '<div class="it' + (baru ? ' flash' : '') + '"><span class="tick ' + cls + '"><i class="fa-solid ' + (g.jamMasuk ? 'fa-check' : 'fa-minus') + '"></i></span>' +
         '<div class="n"><b>' + esc(g.nama) + '</b><small>' + esc(g.jabatan || g.nip || '') + '</small></div>' +
         '<div class="t">' + (g.jamMasuk ? '<div>Masuk ' + esc(g.jamMasuk) + '</div>' : '<div class="muted">' + esc(g.status === 'LIBUR' ? 'Libur' : g.status) + '</div>') +
-        (g.jamPulang ? '<div>Pulang ' + esc(g.jamPulang) + '</div>' : '') + '</div></div>';
+        '</div></div>';
     });
     $('rost').innerHTML = html || '<div class="it"><span class="muted">Tidak ada data.</span></div>';
-    c.daftar.forEach(function (g) { S.prev[g.idGuru] = { m: !!g.jamMasuk, p: !!g.jamPulang }; });
+    c.daftar.forEach(function (g) { S.prev[g.idGuru] = { m: !!g.jamMasuk }; });
   }
   $('r-q').addEventListener('input', function () { S.q = this.value.trim(); if (S.ctx) gambarRoster(S.ctx, false); });
 
@@ -280,10 +274,6 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     },
     opt: function () { return new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 }); },
     full: function (v) { return (v.readyState < 2 || !v.videoWidth) ? Promise.resolve([]) : faceapi.detectAllFaces(v, FE.opt()).withFaceLandmarks().withFaceDescriptors(); },
-    fast: function (v) { return (v.readyState < 2 || !v.videoWidth) ? Promise.resolve([]) : faceapi.detectAllFaces(v, FE.opt()).withFaceLandmarks(); },
-    avg: function (p, a, b) { var x = 0, y = 0, n = b - a + 1; for (var i = a; i <= b; i++) { x += p[i].x; y += p[i].y; } return { x: x / n, y: y / n }; },
-    yaw: function (lm) { var p = lm.positions, l = FE.avg(p, 36, 41), r = FE.avg(p, 42, 47), e = Math.hypot(l.x - r.x, l.y - r.y) || 1; return (p[30].x - (l.x + r.x) / 2) / e; },
-    ear: function (lm) { var p = lm.positions; function d(a, b) { return Math.hypot(p[a].x - p[b].x, p[a].y - p[b].y); } function e(i) { return (d(i + 1, i + 5) + d(i + 2, i + 4)) / (2 * d(i, i + 3) || 1); } return (e(36) + e(42)) / 2; },
     bagus: function (r, v) { var b = r.detection.box, w = v.videoWidth, h = v.videoHeight; return r.detection.score >= 0.6 && b.width / w >= 0.2 && b.width / w <= 0.8 && Math.abs((b.x + b.width / 2) / w - 0.5) <= 0.25 && Math.abs((b.y + b.height / 2) / h - 0.5) <= 0.28; }
   };
   function desc(r) { return Array.prototype.slice.call(r.descriptor).map(function (x) { return Math.round(x * 100000) / 100000; }); }
@@ -310,113 +300,66 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
     }).catch(function (e) { chip('Kamera tidak tersedia', 'off'); $('nocam').textContent = 'Kamera tidak tersedia'; pesan(e.message + ' Gunakan pencatatan manual dari menu Absensi Guru di aplikasi.', 'err'); });
   }
 
-  // ---------- Identifikasi 1:N (dicocokkan di server) ----------
-  function tampilIdent() {
-    var id = S.ident, box = $('ident');
-    if (!id) { box.classList.add('hidden'); return; }
-    box.classList.remove('hidden');
-    $('i-nama').textContent = id.nama; $('i-nip').textContent = [id.nip, id.jabatan].filter(Boolean).join(' \u00b7 ');
-    $('i-status').innerHTML = badge(id.hariIni ? id.hariIni.status : (S.ctx.hariKerja ? 'BELUM ABSEN' : 'LIBUR')) + (id.hariIni && id.hariIni.jamMasuk ? '<div class="muted" style="font-size:12px;margin-top:4px;text-align:right">Masuk ' + esc(id.hariIni.jamMasuk) + (id.hariIni.jamPulang ? ' \u00b7 Pulang ' + esc(id.hariIni.jamPulang) : '') + '</div>' : '');
-    var sib = S.sibuk;
-    $('b-masuk').disabled = sib || !id.boleh.MASUK; $('b-pulang').disabled = sib || !id.boleh.PULANG;
-    var a = []; if (!id.boleh.MASUK && id.alasan.MASUK) a.push(id.alasan.MASUK); if (!id.boleh.PULANG && id.alasan.PULANG && id.alasan.PULANG !== id.alasan.MASUK) a.push(id.alasan.PULANG);
-    $('i-alasan').textContent = a.join(' ');
+  // ---------- Absensi masuk otomatis (wajah dicocokkan di server) ----------
+  function tutupIdent() { clearTimeout(S.identTimer); $('ident').classList.add('hidden'); }
+  /** Kartu keterangan untuk guru yang dikenali tetapi tidak perlu/tidak bisa dicatat. */
+  function tampilIdent(h) {
+    tutupIdent();
+    $('ident').classList.remove('hidden');
+    $('i-nama').textContent = h.nama; $('i-nip').textContent = [h.nip, h.jabatan].filter(Boolean).join(' \u00b7 ');
+    $('i-alasan').textContent = h.alasan || '';
+    S.identTimer = setTimeout(tutupIdent, 6000);
   }
-  function resetIdent() { S.ident = null; S.jeda = Date.now() + 2500; tampilIdent(); frame(''); chip('Siap. Silakan guru menghadap kamera.', 'on'); }
-  $('b-batal').addEventListener('click', function () { if (!S.sibuk) resetIdent(); });
+
+  function jarakDesc(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += (a[i] - b[i]) * (a[i] - b[i]); return Math.sqrt(s); }
+
+  async function absen(sampel) {
+    S.sibuk = true; pesan(''); tutupIdent(); chip('Mencocokkan wajah dan mencatat absensi...', 'warn');
+    // Jangan kirim ulang untuk orang yang sama selama ia masih berada di depan kamera
+    var tahan = { desc: sampel[sampel.length - 1], sampai: Date.now() + 30000 };
+    try {
+      var gps = await ambilGps();
+      var h = await apiAuth('kioskAbsen', { payload: { descriptors: sampel, gps: gps, klienMs: Date.now() + S.offset } });
+      if (h.tercatat) { sukses(h); muatRoster(); }
+      else if (h.dikenal) { tampilIdent(h); chip(h.alasan || h.nama, 'warn'); }
+      else { frame('bad'); chip(h.alasan || 'Wajah tidak dikenali', 'off'); tahan.sampai = Date.now() + 3000; }
+    } catch (e) {
+      pesan(e.message, 'err'); frame('bad'); chip('Absensi belum tercatat', 'off'); tahan.sampai = Date.now() + 8000;
+    }
+    S.tahan = tahan; S.sibuk = false;
+  }
 
   async function kenali() {
-    var v = $('video'), sampel = [], stabil = 0, lastTry = 0, gagal = 0, myId = ++S.loopId;
+    var v = $('video'), sampel = [], stabil = 0, myId = ++S.loopId;
     while (S.running && myId === S.loopId) {
       if (S.sibuk) { await sleep(300); continue; }
       var res;
       try { res = await FE.full(v); } catch (e) { await sleep(500); continue; }
+      if (!S.running || myId !== S.loopId) break;
       if (res.length !== 1) {
         frame(res.length > 1 ? 'bad' : ''); sampel = []; stabil = 0;
         if (!S.hilangSejak) S.hilangSejak = Date.now();
-        if (S.ident && Date.now() - S.hilangSejak > 6000) resetIdent();
-        if (!S.ident) chip(res.length > 1 ? 'Lebih dari satu wajah terdeteksi. Satu per satu, silakan.' : 'Siap. Silakan guru menghadap kamera.', res.length > 1 ? 'off' : 'on');
+        if (!res.length && Date.now() - S.hilangSejak > 1500) S.tahan = null;
+        if (!S.tahan) chip(res.length > 1 ? 'Lebih dari satu wajah terdeteksi. Satu per satu, silakan.' : 'Siap. Silakan guru menghadap kamera.', res.length > 1 ? 'off' : 'on');
         await sleep(250); continue;
       }
       S.hilangSejak = 0;
       var r = res[0];
-      if (S.ident) { frame('ok'); await sleep(400); continue; }
-      if (Date.now() < S.jeda) { await sleep(300); continue; }
-      if (!FE.bagus(r, v)) { frame(''); sampel = []; stabil = 0; chip('Dekatkan wajah dan posisikan di tengah bingkai', 'warn'); await sleep(200); continue; }
-      stabil++; frame('ok'); chip('Wajah terdeteksi, mengenali...', 'warn');
-      if (stabil >= 2) sampel.push(desc(r));
-      if (sampel.length >= 3 && Date.now() - lastTry > 3000) {
-        lastTry = Date.now(); S.sibuk = true;
-        try {
-          var h = await apiAuth('kioskIdentifikasi', { descriptors: sampel });
-          if (h.dikenal) { S.ident = h; gagal = 0; chip('Wajah dikenali: ' + h.nama, 'on'); pesan(''); }
-          else { gagal++; frame('bad'); chip(h.alasan || 'Wajah tidak dikenali', 'off'); if (gagal >= 4) { pesan('Wajah berulang kali tidak dikenali. Pastikan pencahayaan cukup. Jika wajah belum terdaftar atau terus gagal, catat manual dari menu Absensi Guru di aplikasi.', 'warn'); gagal = 0; await sleep(3000); } }
-        } catch (e) { chip(e.message, 'off'); await sleep(3000); }
-        sampel = []; stabil = 0; S.sibuk = false; tampilIdent();
+      if (!FE.bagus(r, v)) { frame(''); sampel = []; stabil = 0; if (!S.tahan) chip('Dekatkan wajah dan posisikan di tengah bingkai', 'warn'); await sleep(200); continue; }
+      var d = desc(r);
+      if (S.tahan) {
+        if (Date.now() < S.tahan.sampai && jarakDesc(d, S.tahan.desc) < 0.55) { await sleep(400); continue; }
+        S.tahan = null;
       }
+      if (!S.ctx.hariKerja) { await sleep(500); continue; }
+      stabil++; frame('ok'); chip('Wajah terdeteksi, mengenali...', 'warn');
+      // Sampel harus berasal dari orang yang sama
+      if (sampel.length && jarakDesc(d, sampel[0]) > 0.5) { sampel = []; stabil = 1; }
+      if (stabil >= 2) sampel.push(d);
+      if (sampel.length >= 3) { await absen(sampel); sampel = []; stabil = 0; }
       await sleep(150);
     }
   }
-
-  // ---------- Tantangan liveness (urutan acak dari server) ----------
-  var LABEL = { KEDIP: 'Kedipkan mata Anda', TOLEH_KANAN: 'Putar kepala perlahan ke KANAN \u2192', TOLEH_KIRI: '\u2190 Putar kepala perlahan ke KIRI' };
-  async function liveness(ch) {
-    var v = $('video'), t0 = Date.now(), langkah = [], lurus = [], selesai = [], yawMin = 0, yawMaks = 0, kedip = 0, idx = 0, fase = 'langkah';
-    var base = 0, tutup = false, stepKedip = 0, hold = 0, lastCap = 0;
-    while (true) {
-      if (!S.running) throw new Error('Dibatalkan.');
-      if (Date.now() - t0 > 35000) throw new Error('Waktu habis. Ulangi absensi dan ikuti instruksi di layar.');
-      var res = await FE.fast(v);
-      if (res.length !== 1) { ovl('Pastikan hanya satu wajah yang terlihat'); frame('bad'); await sleep(30); continue; }
-      var r = res[0], y = FE.yaw(r.landmarks), e = FE.ear(r.landmarks);
-      yawMin = Math.min(yawMin, y); yawMaks = Math.max(yawMaks, y);
-      if (!base) base = e; if (!tutup) base = base * 0.9 + e * 0.1;
-      var tutupNow = e < base * 0.72 && e < 0.24, baru = tutup && !tutupNow; tutup = tutupNow;
-      if (baru) { kedip++; stepKedip++; }
-      frame('ok');
-      if (fase === 'langkah') {
-        var a = ch.aksi[idx]; ovl(LABEL[a]);
-        var ok = a === 'KEDIP' ? (stepKedip >= 1 && !tutup) : a === 'TOLEH_KANAN' ? y <= -0.18 : y >= 0.18;
-        hold = ok ? hold + 1 : 0;
-        if (ok && (a === 'KEDIP' || hold >= 2)) {
-          var full = await FE.full(v);
-          if (full.length !== 1) { hold = 0; continue; }
-          langkah.push(desc(full[0])); selesai.push(a); idx++; stepKedip = 0; hold = 0; ovl('Bagus!'); await sleep(200);
-          if (idx >= ch.aksi.length) fase = 'lurus';
-        }
-      } else {
-        ovl('Lihat lurus ke kamera, tahan sebentar...');
-        if (Math.abs(y) < 0.12 && !tutup && FE.bagus(r, v) && Date.now() - lastCap > 200) {
-          var f2 = await FE.full(v);
-          if (f2.length === 1) { lurus.push(desc(f2[0])); lastCap = Date.now(); }
-          if (lurus.length >= 3) return { bukti: { selesai: selesai, kedip: kedip, yawMin: yawMin, yawMaks: yawMaks }, langkah: langkah, lurus: lurus };
-        }
-      }
-      await sleep(0);
-    }
-  }
-
-  async function absen(jenis) {
-    if (S.sibuk || !S.ident) return;
-    var id = S.ident; S.sibuk = true; tampilIdent(); pesan('');
-    try {
-      var ch = await apiAuth('kioskTantangan', { idGuru: id.idGuru, jenis: jenis });
-      var h = await liveness(ch);
-      ovl('Memeriksa lokasi...'); var gps = await ambilGps();
-      ovl('Mengirim absensi...');
-      var res = await apiAuth('kioskKirim', { payload: { idGuru: id.idGuru, jenis: jenis, challengeId: ch.id, deskLurus: h.lurus, deskLangkah: h.langkah, bukti: h.bukti, gps: gps, klienMs: Date.now() } });
-      ovl(''); sukses(res);
-      S.ident = null; S.jeda = Date.now() + 4500; S.sibuk = false; tampilIdent();
-      muatRoster();
-      return;
-    } catch (e) {
-      pesan(e.message, 'err'); ovl(''); frame('bad'); chip('Silakan coba lagi', 'warn');
-      if (/dikunci sementara|Terlalu banyak/.test(e.message)) S.ident = null;
-    }
-    S.sibuk = false; ovl(''); tampilIdent();
-  }
-  $('b-masuk').addEventListener('click', function () { absen('MASUK'); });
-  $('b-pulang').addEventListener('click', function () { absen('PULANG'); });
 
   // ---------- Tanda berhasil ----------
   function sukses(r) {
@@ -427,7 +370,6 @@ var FACE_CDN = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/';
       '<div class="muted">' + esc(r.nip || '') + '</div><div style="margin:10px 0">' + badge(r.status) + '</div>' +
       '<div style="font-size:30px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums">' + esc(r.jam) + ' WIB</div>' +
       (r.keterangan ? '<div class="muted" style="margin-top:6px;font-size:13px">' + esc(r.keterangan) + '</div>' : '') +
-      (r.durasi ? '<div class="muted" style="margin-top:6px">Durasi kerja ' + Math.floor(r.durasi / 60) + ' jam ' + (r.durasi % 60) + ' menit</div>' : '') +
       (r.perluTinjau ? '<div class="alert a-warn" style="margin-top:12px">Ditandai untuk ditinjau admin.</div>' : '') + '</div>';
     chip('Absensi berhasil: ' + r.nama, 'on');
     setTimeout(function () { b.classList.add('hidden'); chip('Siap. Silakan guru berikutnya.', 'on'); frame(''); }, 4500);
